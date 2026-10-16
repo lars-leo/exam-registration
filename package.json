@@ -1,0 +1,20 @@
+{
+  "name": "csn-exam-registration",
+  "version": "1.0.0",
+  "description": "CSN CIT certification exam registration system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-session": "^2.1.0",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "pdfkit": "^0.15.2",
+    "pg": "^8.13.1"
+  }
+}
