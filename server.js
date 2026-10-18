@@ -369,7 +369,12 @@ app.post('/student/register', requireRole('student'), wrap(async (req, res) => {
     return back(res, '/student', { err: dbMessage(e) });
   }
   await sendTemplate('Confirmation', regId); // Req 9
-  back(res, '/student', { ok: 'You are registered. A confirmation email is on its way to your CSN email.' });
+  // On-screen confirmation that repeats exactly what the student selected
+  const s = (await q(`SELECT * FROM (${SESSION_SQL}) s WHERE s.session_id = $1`, [sessionId])).rows[0];
+  const details = s
+    ? `You are registered for ${s.exam_name} on ${s.date_label}, ${s.start_label}–${s.end_label}, at the ${s.campus_name} campus, ${s.building_name}, Room ${s.room_number}.`
+    : 'You are registered.';
+  back(res, '/student', { ok: `${details} A confirmation email is on its way to your CSN email.` });
 }));
 
 app.post('/student/cancel/:id', requireRole('student'), wrap(async (req, res) => {
