@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)https://csn-exam-registration.onrender.com/faculty/templates -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email templates · CSN Exam Registration</title><style>
+:root{--blue:#003a70;--blue2:#0b5394;--gold:#f2a900;--bg:#f4f6f9;--card:#fff;--text:#1d2733;--muted:#5d6b7a;--line:#d9dee5;--ok:#1e7d3a;--okbg:#e7f5ec;--err:#a12622;--errbg:#fbeaea}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+header{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold)}
+.bar{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;margin-right:auto}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.85}
+nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px}
+nav a.on,nav a:hover{background:rgba(255,255,255,.15)}
+.who{font-size:13px;opacity:.9}
+.who a{color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:4px 0 16px;color:var(--blue)}
+h2{font-size:18px;margin:0 0 12px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:180px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+button,.btn{display:inline-block;background:var(--blue2);color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:var(--blue)}
+button.sec,.btn.sec{background:#fff;color:var(--blue2);border:1px solid var(--blue2)}
+button.danger{background:var(--err)}
+button:disabled{background:#9aa6b2;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.msg{padding:10px 14px;border-radius:8px;margin-bottom:16px;font-weight:500}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.err{background:var(--errbg);color:var(--err)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#e8eef6;color:var(--blue2);font-weight:600}
+.tag.grey{background:#eceff2;color:var(--muted)}.tag.red{background:var(--errbg);color:var(--err)}.tag.green{background:var(--okbg);color:var(--ok)}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.row>*{flex:1;min-width:160px}
+.row>button,.row>.btn{flex:0 0 auto}
+.login{max-width:400px;margin:40px auto}
+form.inline{display:inline}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px}
+</style></head>
+<body><header><div class="bar"><div class="brand">CSN Certification Exam Registration<small>CIT Department</small></div><nav><a href="https://csn-exam-registration.onrender.com/faculty" class="">Sessions</a><a href="https://csn-exam-registration.onrender.com/faculty/exams" class="">Exams</a><a href="https://csn-exam-registration.onrender.com/faculty/templates" class="on">Email templates</a><a href="https://csn-exam-registration.onrender.com/faculty/reports" class="">Reports</a><a href="https://csn-exam-registration.onrender.com/faculty/data" class="">Semester data</a></nav><div class="who">Pat Morgan · <a href="https://csn-exam-registration.onrender.com/logout">Log out</a></div></div></header>
+<main>
+<h1>Email templates</h1>
+<p class="muted">Merge fields filled in for each student: <code>{first_name}</code> <code>{last_name}</code> <code>{exam_name}</code> <code>{date}</code> <code>{start_time}</code> <code>{end_time}</code> <code>{campus}</code> <code>{building}</code> <code>{room}</code> <code>{proctor}</code></p>
+<div class="card">
+  <h2>Confirmation</h2>
+  <p class="muted">Sent automatically when a student registers. Last edited Oct 16, 2026 1:22 PM.</p>
+  <form method="post" action="https://csn-exam-registration.onrender.com/faculty/templates/1">
+    <p><label>Subject</label><input name="subject_line" value="You are registered: {exam_name} on {date}" maxlength="200" required=""></p>
+    <p><label>Body</label><textarea name="body_text" required="">Hi {first_name},
+
+You are registered for {exam_name}.
+
+Date: {date}
+Time: {start_time} - {end_time}
+Location: {campus} campus, {building}, Room {room}
+Proctor: {proctor}
+
+Please arrive 10 minutes early with your photo ID.
+To change sessions, cancel this registration and register for a new session.
+
+CSN CIT Department</textarea></p>
+    <button type="submit">Save template</button>
+  </form></div><div class="card">
+  <h2>Cancellation</h2>
+  <p class="muted">Sent automatically when a student cancels. Last edited Oct 16, 2026 1:22 PM.</p>
+  <form method="post" action="https://csn-exam-registration.onrender.com/faculty/templates/2">
+    <p><label>Subject</label><input name="subject_line" value="Registration cancelled: {exam_name} on {date}" maxlength="200" required=""></p>
+    <p><label>Body</label><textarea name="body_text" required="">Hi {first_name},
+
+Your registration for {exam_name} on {date} at {start_time} ({campus} campus, {building}, Room {room}) has been cancelled.
+
+You can register for another session at any time.
+
+CSN CIT Department</textarea></p>
+    <button type="submit">Save template</button>
+  </form></div><div class="card">
+  <h2>Reminder</h2>
+  <p class="muted">Sent automatically about 24 hours before the session. Last edited Oct 16, 2026 1:22 PM.</p>
+  <form method="post" action="https://csn-exam-registration.onrender.com/faculty/templates/3">
+    <p><label>Subject</label><input name="subject_line" value="Reminder: {exam_name} tomorrow at {start_time}" maxlength="200" required=""></p>
+    <p><label>Body</label><textarea name="body_text" required="">Hi {first_name},
+
+This is a reminder that your {exam_name} exam is coming up.
+
+Date: {date}
+Time: {start_time} - {end_time}
+Location: {campus} campus, {building}, Room {room}
+
+Bring your photo ID and arrive 10 minutes early.
+
+CSN CIT Department</textarea></p>
+    <button type="submit">Save template</button>
+  </form></div><div class="card">
+  <h2>Session cancelled</h2>
+  <p class="muted">Sent automatically to every registered student when faculty cancel a session. Last edited Oct 16, 2026 1:22 PM.</p>
+  <form method="post" action="https://csn-exam-registration.onrender.com/faculty/templates/4">
+    <p><label>Subject</label><input name="subject_line" value="Session cancelled: {exam_name} on {date}" maxlength="200" required=""></p>
+    <p><label>Body</label><textarea name="body_text" required="">Hi {first_name},
+
+Unfortunately the {exam_name} session on {date} at {start_time} ({campus} campus) has been cancelled by the department.
+
+Please log in and register for another session.
+
+CSN CIT Department</textarea></p>
+    <button type="submit">Save template</button>
+  </form></div></main></body></html>

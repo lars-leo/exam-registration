@@ -4,6 +4,27 @@ CIT 260 final project by Lars Leonard. One Node.js web app with a login page, a 
 
 **Live demo:** https://csn-exam-registration.onrender.com (log in with the demo accounts below)
 
+## Screenshots
+
+**Student: registering for an exam**
+![Student registration page](screenshots/student-register.png)
+
+**Automated confirmation email**
+![Confirmation email](screenshots/email-confirmation.png)
+
+**Faculty: exam sessions**
+![Faculty sessions page](screenshots/faculty-sessions.png)
+
+**Faculty: editable email templates**
+![Email templates page](screenshots/email-templates.png)
+![Email templates page, continued](screenshots/email-templates-2.png)
+
+**Faculty: reports with CSV, Excel and PDF export**
+![Reports page](screenshots/reports.png)
+
+
+
+
 **Stack (all free tiers):** GitHub (code) · Supabase PostgreSQL (database) · Render (hosting) · Brevo (email)
 
 ## Files

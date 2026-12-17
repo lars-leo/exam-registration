@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)https://csn-exam-registration.onrender.com/faculty/data -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semester data · CSN Exam Registration</title><style>
+:root{--blue:#003a70;--blue2:#0b5394;--gold:#f2a900;--bg:#f4f6f9;--card:#fff;--text:#1d2733;--muted:#5d6b7a;--line:#d9dee5;--ok:#1e7d3a;--okbg:#e7f5ec;--err:#a12622;--errbg:#fbeaea}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+header{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold)}
+.bar{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;margin-right:auto}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.85}
+nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px}
+nav a.on,nav a:hover{background:rgba(255,255,255,.15)}
+.who{font-size:13px;opacity:.9}
+.who a{color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:4px 0 16px;color:var(--blue)}
+h2{font-size:18px;margin:0 0 12px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:180px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+button,.btn{display:inline-block;background:var(--blue2);color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:var(--blue)}
+button.sec,.btn.sec{background:#fff;color:var(--blue2);border:1px solid var(--blue2)}
+button.danger{background:var(--err)}
+button:disabled{background:#9aa6b2;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.msg{padding:10px 14px;border-radius:8px;margin-bottom:16px;font-weight:500}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.err{background:var(--errbg);color:var(--err)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#e8eef6;color:var(--blue2);font-weight:600}
+.tag.grey{background:#eceff2;color:var(--muted)}.tag.red{background:var(--errbg);color:var(--err)}.tag.green{background:var(--okbg);color:var(--ok)}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.row>*{flex:1;min-width:160px}
+.row>button,.row>.btn{flex:0 0 auto}
+.login{max-width:400px;margin:40px auto}
+form.inline{display:inline}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px}
+</style></head>
+<body><header><div class="bar"><div class="brand">CSN Certification Exam Registration<small>CIT Department</small></div><nav><a href="https://csn-exam-registration.onrender.com/faculty" class="">Sessions</a><a href="https://csn-exam-registration.onrender.com/faculty/exams" class="">Exams</a><a href="https://csn-exam-registration.onrender.com/faculty/templates" class="">Email templates</a><a href="https://csn-exam-registration.onrender.com/faculty/reports" class="">Reports</a><a href="https://csn-exam-registration.onrender.com/faculty/data" class="on">Semester data</a></nav><div class="who">Pat Morgan · <a href="https://csn-exam-registration.onrender.com/logout">Log out</a></div></div></header>
+<main>
+<h1>Semester data</h1>
+<div class="card">
+  <p>Right now: <strong>5</strong> students · <strong>3</strong> faculty · <strong>10</strong> sessions · <strong>9</strong> registrations</p>
+  <p class="muted">Only people in these files can log in. Each file is a CSV with the headings <code>nshe_id,first_name,last_name,csn_email,password</code>. Loading a file adds new people and updates anyone already listed.</p>
+  
+    <form method="post" action="https://csn-exam-registration.onrender.com/faculty/data/students" onsubmit="return !!this.csv.value || (alert('Choose a file first'), false)">
+      <div class="row"><div><label>Student file (.csv)</label>
+      <input type="file" accept=".csv,text/csv" onchange="const f=this.files[0],t=this.form.csv;if(f){const r=new FileReader();r.onload=()=&gt;t.value=r.result;r.readAsText(f);}"></div>
+      <input type="hidden" name="csv"><button type="submit">Load students</button></div>
+    </form>
+  <div style="height:12px"></div>
+  
+    <form method="post" action="https://csn-exam-registration.onrender.com/faculty/data/faculty" onsubmit="return !!this.csv.value || (alert('Choose a file first'), false)">
+      <div class="row"><div><label>Faculty file (.csv)</label>
+      <input type="file" accept=".csv,text/csv" onchange="const f=this.files[0],t=this.form.csv;if(f){const r=new FileReader();r.onload=()=&gt;t.value=r.result;r.readAsText(f);}"></div>
+      <input type="hidden" name="csv"><button type="submit">Load faculty</button></div>
+    </form>
+</div>
+<div class="card">
+  <h2>24-hour reminders</h2>
+  <p class="muted">Reminders go out automatically about 24 hours before each session. You can also send any that are due right now.</p>
+  <form method="post" action="https://csn-exam-registration.onrender.com/faculty/data/reminders"><button class="sec">Send due reminders now</button></form>
+</div>
+<div class="card">
+  <h2>Recent emails</h2>
+  <div class="tablewrap"><table><thead><tr><th>Sent</th><th>Type</th><th>Student</th><th>Exam</th></tr></thead><tbody>
+  <tr><td class="muted">Dec 16 8:04 PM</td><td>Confirmation</td><td>Alex Rivera<br><span class="muted">lars_leonard+student1@outlook.com</span></td><td>Cisco CCNA</td></tr><tr><td class="muted">Dec 16 7:53 PM</td><td>Confirmation</td><td>Alex Rivera<br><span class="muted">lars_leonard+student1@outlook.com</span></td><td>AWS Certified Cloud Practitioner</td></tr><tr><td class="muted">Oct 18 3:08 PM</td><td>Cancellation</td><td>Alex Rivera<br><span class="muted">lars_leonard+student1@outlook.com</span></td><td>Cisco CCNA</td></tr><tr><td class="muted">Oct 18 2:58 PM</td><td>Cancellation</td><td>Jordan Lee<br><span class="muted">lars_leonard+student2@outlook.com</span></td><td>AWS Certified Cloud Practitioner</td></tr><tr><td class="muted">Oct 18 2:58 PM</td><td>Confirmation</td><td>Jordan Lee<br><span class="muted">lars_leonard+student2@outlook.com</span></td><td>AWS Certified Cloud Practitioner</td></tr><tr><td class="muted">Oct 18 2:50 PM</td><td>Cancellation</td><td>Sam Patel<br><span class="muted">lars_leonard+student3@outlook.com</span></td><td>CompTIA A+ Core 1</td></tr><tr><td class="muted">Oct 18 2:50 PM</td><td>Confirmation</td><td>Sam Patel<br><span class="muted">lars_leonard+student3@outlook.com</span></td><td>CompTIA A+ Core 1</td></tr><tr><td class="muted">Oct 18 2:50 PM</td><td>Cancellation</td><td>Jordan Lee<br><span class="muted">lars_leonard+student2@outlook.com</span></td><td>AWS Certified Cloud Practitioner</td></tr><tr><td class="muted">Oct 18 2:48 PM</td><td>Confirmation</td><td>Jordan Lee<br><span class="muted">lars_leonard+student2@outlook.com</span></td><td>AWS Certified Cloud Practitioner</td></tr><tr><td class="muted">Oct 18 2:47 PM</td><td>Cancellation</td><td>Jordan Lee<br><span class="muted">lars_leonard+student2@outlook.com</span></td><td>AWS Certified Cloud Practitioner</td></tr><tr><td class="muted">Oct 18 2:47 PM</td><td>Cancellation</td><td>Jordan Lee<br><span class="muted">lars_leonard+student2@outlook.com</span></td><td>Cisco CCNA</td></tr><tr><td class="muted">Oct 18 2:47 PM</td><td>Confirmation</td><td>Jordan Lee<br><span class="muted">lars_leonard+student2@outlook.com</span></td><td>Cisco CCNA</td></tr><tr><td class="muted">Oct 18 2:46 PM</td><td>Confirmation</td><td>Jordan Lee<br><span class="muted">lars_leonard+student2@outlook.com</span></td><td>AWS Certified Cloud Practitioner</td></tr><tr><td class="muted">Oct 16 6:39 PM</td><td>Confirmation</td><td>Alex Rivera<br><span class="muted">lars_leonard+student1@outlook.com</span></td><td>Cisco CCNA</td></tr><tr><td class="muted">Oct 16 5:06 PM</td><td>Confirmation</td><td>Alex Rivera<br><span class="muted">lars_leonard+student1@outlook.com</span></td><td>Microsoft Word Associate</td></tr>
+  </tbody></table></div>
+</div>
+<div class="card">
+  <h2>End of semester: wipe all data</h2>
+  <p class="muted">Deletes every student, session, registration and email record, and every faculty account except yours. The exam list, rooms and email templates stay. Load the new semester's files afterwards.</p>
+  <form method="post" action="https://csn-exam-registration.onrender.com/faculty/data/wipe">
+    <div class="row"><div><label>Type WIPE to confirm</label><input name="confirm" autocomplete="off"></div>
+    <button class="danger">Wipe semester data</button></div>
+  </form>
+</div></main></body></html>
