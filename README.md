@@ -7,24 +7,19 @@ CIT 260 final project by Lars Leonard. One Node.js web app with a login page, a 
 ## Screenshots
 
 **Student: registering for an exam**
-![Student registration page](screenshots/student-register.png)
+![Student registration page](screenshots/student-register.jpeg)
 
 **Automated confirmation email**
-![Confirmation email](screenshots/email-confirmation.png)
+![Confirmation email](screenshots/email-confirmation.jpeg)
 
 **Faculty: exam sessions**
-![Faculty sessions page](screenshots/faculty-sessions.png)
+![Faculty sessions page](screenshots/faculty-sessions.jpeg)
 
 **Faculty: editable email templates**
-![Email templates page](screenshots/email-templates.png)
-![Email templates page, continued](screenshots/email-templates-2.png)
+![Email templates page](screenshots/email-templates.jpeg)
 
 **Faculty: reports with CSV, Excel and PDF export**
-![Reports page](screenshots/reports.png)
-
-
-
-
+![Reports page](screenshots/reports.jpeg)
 **Stack (all free tiers):** GitHub (code) · Supabase PostgreSQL (database) · Render (hosting) · Brevo (email)
 
 ## Files
