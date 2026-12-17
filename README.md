@@ -2,6 +2,8 @@
 
 CIT 260 final project by Lars Leonard. One Node.js web app with a login page, a student registration portal, and a faculty portal.
 
+**Live demo:** https://csn-exam-registration.onrender.com (log in with the demo accounts below)
+
 **Stack (all free tiers):** GitHub (code) · Supabase PostgreSQL (database) · Render (hosting) · Brevo (email)
 
 ## Files
